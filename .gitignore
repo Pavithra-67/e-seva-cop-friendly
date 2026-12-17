@@ -1,0 +1,12 @@
+
+# Credentials and configuration
+.env
+.env.*
+mail_config.php
+
+# User uploaded files
+uploads/*
+
+# Temporary files
+*.log
+.DS_Store

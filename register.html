@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Cop Friendly e-Seva - Register</title>
+
+<style>
+
+/* GLOBAL */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+/* BODY */
+body{
+background:linear-gradient(120deg,#0f2027,#203a43,#2c5364);
+color:white;
+}
+
+/* HEADER */
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 60px;
+background:#111;
+box-shadow:0 4px 10px rgba(0,0,0,0.5);
+}
+
+.logo{
+font-size:22px;
+font-weight:bold;
+}
+
+.nav a{
+color:white;
+text-decoration:none;
+margin-left:25px;
+transition:0.3s;
+}
+
+.nav a:hover{
+color:#0ca678;
+}
+
+/* MAIN */
+.main{
+display:flex;
+justify-content:center;
+align-items:center;
+height:85vh;
+}
+
+/* FORM BOX */
+.container{
+background:rgba(255,255,255,0.12);
+backdrop-filter:blur(10px);
+padding:45px;
+border-radius:15px;
+box-shadow:0 10px 30px rgba(0,0,0,0.6);
+width:380px;
+text-align:center;
+}
+
+.container h2{
+margin-bottom:25px;
+}
+
+/* INPUT */
+input, select{
+width:100%;
+padding:11px;
+margin:8px 0;
+border-radius:6px;
+border:none;
+outline:none;
+}
+
+/* PASSWORD */
+.password-box{
+position:relative;
+}
+
+.password-box input{
+padding-right:60px;
+}
+
+.eye{
+position:absolute;
+right:15px;
+top:50%;
+transform:translateY(-50%);
+cursor:pointer;
+color:black;
+font-size:13px;
+}
+
+/* BUTTON */
+.btn{
+margin-top:20px;
+padding:12px;
+background:linear-gradient(to right,#007BFF,#00c6ff);
+border:none;
+color:white;
+border-radius:25px;
+cursor:pointer;
+font-weight:bold;
+}
+
+.btn:hover{
+transform:scale(1.05);
+}
+
+/* FOOTER */
+.footer{
+background:#111;
+padding:15px;
+text-align:center;
+color:#bbb;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+<div class="logo">Cop Friendly e-Seva</div>
+
+<div class="nav">
+<a href="index.html">Home</a>
+<a href="register.html">Register</a>
+<a href="login.html">Login</a>
+<a href="admin_login.php">Admin</a>
+</div>
+</div>
+
+<div class="main">
+<div class="container">
+
+<h2>User Registration</h2>
+
+<form action="register.php" method="POST">
+
+<input type="text" name="name" placeholder="Full Name" required>
+
+<input type="email" name="email" placeholder="Email Address" required>
+
+<input type="tel" name="mobile" pattern="[0-9]{10}" placeholder="Mobile Number" required>
+
+<div class="password-box">
+<input type="password" id="password" name="password" placeholder="Password" required minlength="6">
+<span class="eye" onclick="togglePassword()">Show</span>
+</div>
+
+<select name="role" required>
+<option value="">Select Role</option>
+<option value="citizen">Citizen</option>
+<option value="police">Police</option>
+</select>
+
+<button type="submit" class="btn">Create Account</button>
+
+</form>
+
+</div>
+</div>
+
+<div class="footer">
+© 2026 Cop Friendly e-Seva | Digital Police Service Portal
+</div>
+
+<script>
+function togglePassword(){
+    var pass = document.getElementById("password");
+    var eye = document.querySelector(".eye");
+
+    if(pass.type === "password"){
+        pass.type = "text";
+        eye.innerText = "Hide";
+    } else {
+        pass.type = "password";
+        eye.innerText = "Show";
+    }
+}
+</script>
+
+</body>
+</html>
